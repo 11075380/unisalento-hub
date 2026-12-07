@@ -86,6 +86,12 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function persist(msg='Modifiche salvate su questo dispositivo.'){try{localStorage.setItem(KEY,JSON.stringify(data));$('saveMessage').textContent=msg;}catch(e){$('saveMessage').textContent='Impossibile salvare: spazio locale non disponibile.';}}
 function dateLabel(s){if(!s)return '';const [y,m,d]=s.split('-');return `${d}/${m}/${y}`;}
+function validISODate(s){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;
+ const [y,m,d]=s.split('-').map(Number);
+ const date=new Date(y,m-1,d);
+ return date.getFullYear()===y&&date.getMonth()===m-1&&date.getDate()===d;
+}
 function renderEvents(){
  const box=$('eventList');if(!data.events.length){box.innerHTML='<p class="empty">Nessuna attività inserita.</p>';return;}
  const sorted=[...data.events].sort((a,b)=>a.date.localeCompare(b.date));
@@ -95,7 +101,7 @@ function renderEvents(){
   const ev=data.events.find(x=>x.id===b.dataset.eventEdit);if(!ev)return;
   const title=prompt('Attività / materia:',ev.title);if(title===null)return;
   const date=prompt('Data (AAAA-MM-GG):',ev.date);if(date===null)return;
-  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)){alert('Formato data non valido. Usa AAAA-MM-GG.');return;}
+  if(!validISODate(date)){alert('Data non valida. Usa una data reale nel formato AAAA-MM-GG.');return;}
   const time=prompt('Orario:',ev.time||'');if(time===null)return;
   const place=prompt('Aula / luogo:',ev.place||'');if(place===null)return;
   const states=['Da confermare','Confermato','Da svolgere','Svolto','Recupero da programmare','Annullato'];
@@ -114,7 +120,7 @@ function renderAttendance(){
  $('attendanceList').querySelectorAll('[data-att-edit]').forEach(b=>b.addEventListener('click',()=>{
   const x=data.attendance[Number(b.dataset.attEdit)];if(!x)return;
   const date=prompt('Data (AAAA-MM-GG):',x.date);if(date===null)return;
-  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)){alert('Formato data non valido. Usa AAAA-MM-GG.');return;}
+  if(!validISODate(date)){alert('Data non valida. Usa una data reale nel formato AAAA-MM-GG.');return;}
   const course=prompt('Attività / materia:',x.course);if(course===null)return;
   const statuses=['Presente','Assente','Recupero da svolgere','Da verificare'];
   const status=prompt('Stato: '+statuses.join(' / '),x.status);if(status===null)return;
@@ -127,7 +133,24 @@ function renderAttendance(){
  renderCounts();
 }
 function renderCounts(){const present=data.attendance.filter(x=>x.status==='Presente').length;const other=data.attendance.length-present;$('quickCounts').textContent=`${data.attendance.length} annotazioni nel registro personale · ${present} presenze · ${other} altre registrazioni.`;}
-function renderSubjectUpdates(){const box=$('subjectUpdates');box.innerHTML=data.subjectUpdates.length?'<h3 style="margin-top:16px">Aggiornamenti annotati</h3>'+data.subjectUpdates.map((x,i)=>`<div class="item"><strong>${esc(x.name)}</strong> · ${esc(x.group||'Gruppo non indicato')}<p class="muted">${esc(x.note||'Nessuna nota')}</p><p class="muted small">Annotato il ${x.savedAt?new Date(x.savedAt).toLocaleString('it-IT'):'data non disponibile'}</p><button class="danger small" type="button" data-sub-remove="${i}">Elimina aggiornamento</button></div>`).join(''):'';box.querySelectorAll('[data-sub-remove]').forEach(b=>b.addEventListener('click',()=>{data.subjectUpdates.splice(Number(b.dataset.subRemove),1);persist();renderSubjectUpdates();}));}
+function renderSubjectUpdates(){
+ const defaults=[
+  {name:'Microbiologia',group:'Gruppo A',note:'Partecipazione al Gruppo A autorizzata dal docente, secondo quanto riferito dallo studente.',badge:'blue'},
+  {name:'Istologia e Citologia',group:'Gruppo A',note:'Prima presenza annotata il 02/12/2026.',badge:'blue'},
+  {name:'Biologia molecolare',group:'Da confermare',note:'Gruppo e date da inserire quando comunicati.',badge:'amber'},
+  {name:'Sicurezza in laboratorio',group:'Attività in promemoria',note:'Verificare data e modalità di recupero con la comunicazione più recente del corso.',badge:'green'}
+ ];
+ $('subjectList').innerHTML=defaults.map(s=>{
+  const update=data.subjectUpdates.find(x=>x.name===s.name);
+  const group=update&&update.group?update.group:s.group;
+  const note=update&&update.note?update.note:s.note;
+  const badge=update?( /confermare|da inserire/i.test(group)?'amber':'blue'):s.badge;
+  return `<div class="subject"><h3>${esc(s.name)}</h3><span class="badge ${badge}">${esc(group)}</span><p class="muted">${esc(note)}</p>${update?'<p class="muted small">Ultimo aggiornamento registrato nel promemoria.</p>':''}</div>`;
+ }).join('');
+ const box=$('subjectUpdates');
+ box.innerHTML=data.subjectUpdates.length?'<h3 style="margin-top:16px">Storico aggiornamenti annotati</h3>'+data.subjectUpdates.map((x,i)=>`<div class="item"><strong>${esc(x.name)}</strong> · ${esc(x.group||'Gruppo non indicato')}<p class="muted">${esc(x.note||'Nessuna nota')}</p><p class="muted small">Annotato il ${x.savedAt?new Date(x.savedAt).toLocaleString('it-IT'):'data non disponibile'}</p><button class="danger small" type="button" data-sub-remove="${i}">Elimina aggiornamento</button></div>`).join(''):'';
+ box.querySelectorAll('[data-sub-remove]').forEach(b=>b.addEventListener('click',()=>{data.subjectUpdates.splice(Number(b.dataset.subRemove),1);persist();renderSubjectUpdates();}));
+}
 $('eventForm').addEventListener('submit',e=>{e.preventDefault();data.events.push({id:'ev-'+Date.now(),date:$('eventDate').value,time:$('eventTime').value.trim(),title:$('eventTitle').value.trim(),place:$('eventPlace').value.trim(),state:$('eventState').value,note:$('eventNote').value.trim()});persist('Attività aggiunta al calendario personale.');renderEvents();e.target.reset();});
 $('attendanceForm').addEventListener('submit',e=>{e.preventDefault();data.attendance.push({date:$('attDate').value,course:$('attCourse').value.trim(),status:$('attStatus').value,note:$('attNote').value.trim()});data.attendance.sort((a,b)=>a.date.localeCompare(b.date));persist('Annotazione di presenza salvata.');renderAttendance();e.target.reset();});
 $('attendanceSearch').addEventListener('input',renderAttendance);$('attendanceFilter').addEventListener('change',renderAttendance);
