@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123c56">
+<title>UniSalento Hub · Scienze Biologiche</title>
+<style>
+:root{--navy:#123c56;--blue:#176b8a;--teal:#16a6a0;--ink:#193342;--muted:#607681;--bg:#f2f7f8;--card:#fff;--line:#dce7ea;--gold:#fff6df;--green:#e8f6ee;--red:#fff0ed}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(125deg,#123c56,#176b8a 65%,#16a6a0);color:white;padding:28px 18px 24px}.wrap{max-width:980px;margin:auto}header .eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;opacity:.88}h1{font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.1;margin:8px 0}header p{margin:8px 0 0;color:#e5f4f6}
+.notice{background:var(--gold);border:1px solid #ead9a8;border-radius:14px;padding:14px 16px;margin:18px 0}nav{display:flex;gap:8px;overflow:auto;padding:14px 0 4px;position:sticky;top:0;background:var(--bg);z-index:5}nav a{white-space:nowrap;text-decoration:none;background:#e4eff2;color:var(--navy);font-weight:650;padding:9px 13px;border-radius:999px}
+main{padding:0 16px 40px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 3px 14px #153c5610}
+h2{font-size:1.25rem;margin:0 0 12px;color:var(--navy)}h3{margin:0 0 6px;font-size:1.02rem}p{margin:6px 0}.muted{color:var(--muted);font-size:.92rem}.links,.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.btn,button{display:inline-block;border:0;border-radius:10px;padding:10px 13px;background:#e8f2f5;color:#14516c;text-decoration:none;font-weight:650;cursor:pointer;font:inherit}button.primary{background:var(--navy);color:white}button.secondary{background:#e8f2f5;color:var(--navy)}button.danger{background:var(--red);color:#9a3426}button:focus,input:focus,select:focus,textarea:focus,a:focus{outline:3px solid #80c9d2;outline-offset:2px}
+.item{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0}.past{border-left:5px solid #84959d}.future{border-left:5px solid var(--teal)}.pending{border-left:5px solid #d5a33b}.badge{display:inline-block;border-radius:999px;padding:3px 9px;font-size:.78rem;font-weight:700;background:#edf2f4;color:#405963;margin:3px 4px 3px 0}.badge.green{background:var(--green);color:#17643a}.badge.amber{background:var(--gold);color:#79560b}.badge.blue{background:#e7f2fa;color:#175477}
+label{display:block;font-weight:650;margin:10px 0 4px}input,select,textarea{width:100%;padding:11px;border:1px solid #c9d8dd;border-radius:9px;background:white;color:var(--ink);font:inherit}textarea{min-height:80px}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.small{font-size:.85rem}.empty{color:var(--muted);font-style:italic}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.toolbar>*{flex:1;min-width:145px}.status{padding:10px 12px;border-radius:10px;background:#edf6f7;color:var(--navy);margin-top:10px}.hidden{display:none!important}.subject-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.subject{border:1px solid var(--line);border-radius:12px;padding:13px}.subject input{margin-top:5px}.item-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.item-actions button{padding:7px 10px}.item-actions button.edit{background:#e7f2fa;color:#175477}.checkline{display:flex;align-items:center;gap:8px}.checkline input{width:auto}footer{padding:20px;text-align:center;color:var(--muted);font-size:.85rem}
+@media(min-width:700px){main{padding-left:22px;padding-right:22px}.card{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">Area personale di organizzazione · non è un portale ufficiale</div><h1>UniSalento Hub</h1><p>Scienze Biologiche · Primo anno · A.A. 2026/2027 · Versione 2.0</p></div></header>
+<main class="wrap">
+<div class="notice"><strong>Nota importante.</strong> Questa pagina è un promemoria personale. Non è collegata ai sistemi informatici dell’Università del Salento e non certifica iscrizioni, presenze, esoneri, prenotazioni o comunicazioni dei docenti. I dati sono salvati nel browser di questo dispositivo. Per usarli su un altro dispositivo, esporta e importa il backup JSON. Per conferme ufficiali fanno fede Esse3, Moodle e le comunicazioni dell’Ateneo/docenti.</div>
+<nav aria-label="Navigazione"><a href="#servizi">Servizi ufficiali</a><a href="#calendario">Calendario</a><a href="#materie">Materie e gruppi</a><a href="#presenze">Presenze</a><a href="#esonero">Esonero</a><a href="#note">Promemoria</a></nav>
+
+<section id="servizi" class="card"><h2>Accesso rapido ai servizi ufficiali</h2><div class="links">
+<a class="btn" href="https://studenti.unisalento.it/" target="_blank" rel="noopener">Esse3 · Carriera ed esami ↗</a>
+<a class="btn" href="https://elearning.unisalento.it/" target="_blank" rel="noopener">Moodle · Materiali didattici ↗</a>
+<a class="btn" href="https://www.unisalento.it/" target="_blank" rel="noopener">Sito UniSalento ↗</a>
+<a class="btn" href="https://www.disteba.unisalento.it/" target="_blank" rel="noopener">DiSTeBA ↗</a>
+<a class="btn" href="https://elearning.unisalento.it/course/info.php?id=4" target="_blank" rel="noopener">Guide Esse3 ↗</a></div>
+<p class="muted">Usa Esse3 per carriera, libretto, piano di studi, appelli e pagamenti. Usa Moodle per materiali e attività online. Consulta gli avvisi ufficiali per orari, gruppi e recuperi.</p></section>
+
+<div class="grid">
+<section class="card"><h2>Profilo del percorso</h2><p><strong>Corso:</strong> Scienze Biologiche</p><p><strong>Anno:</strong> Primo</p><p><strong>Anno accademico:</strong> 2026/2027</p><p><strong>Gruppo Citologia:</strong> A</p><p><strong>Gruppo Microbiologia:</strong> A (autorizzazione riferita dallo studente)</p></section>
+<section class="card"><h2>Situazione rapida</h2><p><span class="badge green">Registro personale</span></p><p>Prima presenza di laboratorio annotata: <strong>02/12/2026</strong>, Istologia e Citologia.</p><p id="quickCounts" class="muted">Riepilogo presenze e attività in aggiornamento.</p><p class="muted">Le annotazioni non sostituiscono il registro ufficiale.</p></section>
+</div>
+
+<section id="calendario" class="card"><h2>Calendario laboratori e attività</h2>
+<p class="muted">Le date già riportate nel promemoria sono mantenute. Aggiungi nuove attività solo dopo aver ricevuto una comunicazione o una conferma.</p>
+<div id="eventList" aria-live="polite"></div>
+<h3 style="margin-top:18px">Aggiungi un'attività o una scadenza</h3>
+<form id="eventForm"><div class="formgrid">
+<div><label for="eventDate">Data</label><input id="eventDate" type="date" required></div>
+<div><label for="eventTime">Orario</label><input id="eventTime" placeholder="Es. 14:00–18:00"></div>
+<div><label for="eventTitle">Attività / materia</label><input id="eventTitle" placeholder="Es. Laboratorio di Citologia" required></div>
+<div><label for="eventPlace">Aula / luogo</label><input id="eventPlace" placeholder="Es. Aula D4"></div>
+<div><label for="eventState">Stato</label><select id="eventState"><option>Da confermare</option><option>Confermato</option><option>Da svolgere</option><option>Svolto</option><option>Recupero da programmare</option><option>Annullato</option></select></div>
+</div><label for="eventNote">Riferimento / nota</label><textarea id="eventNote" placeholder="Docente, gruppo, comunicazione ricevuta…"></textarea><div class="row"><button class="primary" type="submit">Aggiungi al calendario</button></div></form>
+</section>
+
+<section id="materie" class="card"><h2>Materie, gruppi e comunicazioni</h2><p class="muted">I gruppi possono essere aggiornati nel promemoria: la modifica non comunica nulla ai docenti.</p>
+<div class="subject-grid" id="subjectList">
+<div class="subject"><h3>Microbiologia</h3><span class="badge blue">Gruppo A</span><p class="muted">Partecipazione al Gruppo A autorizzata dal docente, secondo quanto riferito dallo studente.</p></div>
+<div class="subject"><h3>Istologia e Citologia</h3><span class="badge blue">Gruppo A</span><p class="muted">Prima presenza annotata il 02/12/2026.</p></div>
+<div class="subject"><h3>Biologia molecolare</h3><span class="badge amber">Da confermare</span><p class="muted">Gruppo e date da inserire quando comunicati.</p></div>
+<div class="subject"><h3>Sicurezza in laboratorio</h3><span class="badge green">Attività in promemoria</span><p class="muted">Verificare data e modalità di recupero con la comunicazione più recente del corso.</p></div>
+</div>
+<h3 style="margin-top:18px">Aggiorna gruppo o nota di una materia</h3>
+<form id="subjectForm"><div class="formgrid"><div><label for="subjectName">Materia</label><select id="subjectName"><option>Microbiologia</option><option>Istologia e Citologia</option><option>Biologia molecolare</option><option>Sicurezza in laboratorio</option><option>Altre attività didattiche</option></select></div><div><label for="subjectGroup">Gruppo / stato</label><input id="subjectGroup" placeholder="Es. Gruppo A / da confermare"></div></div><label for="subjectNote">Nota / comunicazione docente</label><textarea id="subjectNote" placeholder="Data della comunicazione, indicazioni ricevute, recuperi…"></textarea><div class="row"><button class="primary" type="submit">Salva aggiornamento materia</button></div></form>
+<div id="subjectUpdates" aria-live="polite"></div></section>
+
+<section id="presenze" class="card"><h2>Registro personale presenze</h2><p class="muted">Registro privato e non ufficiale. Puoi modificare o eliminare le annotazioni; le modifiche restano salvate nel browser di questo dispositivo.</p><div class="toolbar"><input id="attendanceSearch" type="search" placeholder="Filtra per materia o nota" aria-label="Filtra presenze"><select id="attendanceFilter" aria-label="Filtra per stato"><option value="">Tutti gli stati</option><option>Presente</option><option>Assente</option><option>Recupero da svolgere</option><option>Da verificare</option></select></div><div id="attendanceList"></div>
+<form id="attendanceForm"><h3 style="margin-top:18px">Aggiungi una presenza</h3><div class="formgrid"><div><label for="attDate">Data</label><input id="attDate" type="date" required></div><div><label for="attCourse">Attività / materia</label><input id="attCourse" placeholder="Es. Citologia" required></div><div><label for="attStatus">Stato</label><select id="attStatus"><option>Presente</option><option>Assente</option><option>Recupero da svolgere</option><option>Da verificare</option></select></div></div><label for="attNote">Nota (facoltativa)</label><input id="attNote" placeholder="Gruppo, aula, docente…"><div class="row"><button class="primary" type="submit">Aggiungi annotazione</button></div></form></section>
+
+<section id="esonero" class="card"><h2>Richiesta di esonero · stato</h2><p><span class="badge amber">Da presentare / da confermare</span></p><p>Nel promemoria precedente è indicato che il docente ha riferito la possibilità di richiedere l’esonero dopo aver chiarito le assenze precedenti. Non risulta qui una richiesta formalmente presentata né un esonero approvato.</p>
+<label for="exStatus">Stato del promemoria</label><select id="exStatus"><option value="Da richiedere">Da richiedere</option><option value="Chiarimenti da chiedere">Chiarimenti da chiedere</option><option value="Richiesta inviata">Richiesta inviata</option><option value="In attesa di risposta">In attesa di risposta</option><option value="Concesso (solo dopo conferma ufficiale)">Concesso (solo dopo conferma ufficiale)</option><option value="Non concesso">Non concesso</option></select><label for="exNote">Dettagli / riferimento alla comunicazione</label><textarea id="exNote" placeholder="Annota data, modalità di invio e risposta ricevuta."></textarea><div class="row"><button class="primary" id="saveExemption" type="button">Salva promemoria esonero</button></div><p class="muted">La selezione aggiorna soltanto il promemoria locale: non invia una domanda all’Università.</p></section>
+
+<section id="note" class="card"><h2>Promemoria personali e comunicazioni docenti</h2><label for="generalNotes">Appunti</label><textarea id="generalNotes" placeholder="Annota messaggi ricevuti, scadenze, richieste da inviare e risposte dei docenti."></textarea><div class="row"><button class="primary" id="saveNotes" type="button">Salva appunti</button><button class="secondary" id="exportData" type="button">Esporta backup (.json)</button><button class="secondary" id="importButton" type="button">Importa backup</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"><button class="danger" id="clearData" type="button">Cancella dati locali</button></div><p id="saveMessage" class="status" aria-live="polite">I dati vengono salvati solo in questo browser.</p></section>
+</main><footer>UniSalento Hub · Strumento personale non ufficiale · Verifica sempre le informazioni sui canali istituzionali.</footer>
+
+<script>
+const KEY='unisalentoHub_2026_2027_v1';
+const initial={
+ attendance:[{date:'2026-12-02',course:'Istologia e Citologia · laboratorio',status:'Presente',note:'Prima presenza di laboratorio comunicata dallo studente.'}],
+ exStatus:'Da richiedere',exNote:'',notes:'',
+ events:[
+  {id:'seed-cito-20261202',date:'2026-12-02',time:'',title:'Istologia e Citologia · laboratorio',place:'',state:'Svolto',note:'Prima presenza di laboratorio comunicata dallo studente.'},
+  {id:'seed-sic-20261209',date:'2026-12-09',time:'14:00–18:00',title:'Sicurezza in laboratorio',place:'Aula D4',state:'Da confermare',note:'Dato presente nel promemoria precedente. Verificare la comunicazione più recente e l’eventuale recupero.'}
+ ],
+ subjectUpdates:[]
+};
+let data=structuredClone(initial);
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)data={...data,...saved,events:saved.events??initial.events,subjectUpdates:saved.subjectUpdates??[]};}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(msg='Modifiche salvate su questo dispositivo.'){try{localStorage.setItem(KEY,JSON.stringify(data));$('saveMessage').textContent=msg;}catch(e){$('saveMessage').textContent='Impossibile salvare: spazio locale non disponibile.';}}
+function dateLabel(s){if(!s)return '';const [y,m,d]=s.split('-');return `${d}/${m}/${y}`;}
+function renderEvents(){
+ const box=$('eventList');if(!data.events.length){box.innerHTML='<p class="empty">Nessuna attività inserita.</p>';return;}
+ const sorted=[...data.events].sort((a,b)=>a.date.localeCompare(b.date));
+ box.innerHTML=sorted.map(ev=>{const state=ev.state||'Da confermare';const cls=state==='Svolto'?'past':(['Da confermare','Recupero da programmare'].includes(state)?'pending':'future');const badge=state==='Svolto'?'green':(['Da confermare','Recupero da programmare'].includes(state)?'amber':'blue');
+ return `<article class="item ${cls}"><span class="badge ${badge}">${esc(state.toUpperCase())}</span><h3>${esc(ev.title)}</h3><p><strong>${dateLabel(ev.date)}</strong>${ev.time?' · '+esc(ev.time):''}${ev.place?' · '+esc(ev.place):''}</p>${ev.note?`<p class="muted">${esc(ev.note)}</p>`:''}<div class="item-actions"><button class="edit small" type="button" data-event-edit="${esc(ev.id)}">Modifica</button><button class="danger small" type="button" data-event-remove="${esc(ev.id)}">Elimina</button></div></article>`}).join('');
+ box.querySelectorAll('[data-event-edit]').forEach(b=>b.addEventListener('click',()=>{
+  const ev=data.events.find(x=>x.id===b.dataset.eventEdit);if(!ev)return;
+  const title=prompt('Attività / materia:',ev.title);if(title===null)return;
+  const date=prompt('Data (AAAA-MM-GG):',ev.date);if(date===null)return;
+  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)){alert('Formato data non valido. Usa AAAA-MM-GG.');return;}
+  const time=prompt('Orario:',ev.time||'');if(time===null)return;
+  const place=prompt('Aula / luogo:',ev.place||'');if(place===null)return;
+  const states=['Da confermare','Confermato','Da svolgere','Svolto','Recupero da programmare','Annullato'];
+  const state=prompt('Stato (scegli uno): '+states.join(' / '),ev.state||'Da confermare');if(state===null)return;
+  if(!states.includes(state)){alert('Stato non riconosciuto.');return;}
+  const note=prompt('Riferimento / nota:',ev.note||'');if(note===null)return;
+  Object.assign(ev,{title:title.trim(),date,time:time.trim(),place:place.trim(),state,note:note.trim()});
+  persist('Attività modificata e salvata.');renderEvents();
+ }));
+ box.querySelectorAll('[data-event-remove]').forEach(b=>b.addEventListener('click',()=>{if(confirm('Eliminare questa attività dal calendario personale?')){data.events=data.events.filter(x=>x.id!==b.dataset.eventRemove);persist();renderEvents();}}));
+}
+function renderAttendance(){
+ const q=$('attendanceSearch').value.toLowerCase(),f=$('attendanceFilter').value;
+ let list=data.attendance.map((x,i)=>({...x,_i:i})).filter(x=>(!f||x.status===f)&&(`${x.date} ${x.course} ${x.note||''}`).toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));
+ $('attendanceList').innerHTML=list.length?list.map(x=>`<div class="item"><strong>${dateLabel(x.date)}</strong> · ${esc(x.course)}<br><span class="badge">${esc(x.status)}</span>${x.note?`<p class="muted">${esc(x.note)}</p>`:''}<div class="item-actions"><button class="edit small" type="button" data-att-edit="${x._i}">Modifica</button><button class="danger small" type="button" data-att-remove="${x._i}">Elimina</button></div></div>`).join(''):'<p class="empty">Nessuna annotazione corrispondente.</p>';
+ $('attendanceList').querySelectorAll('[data-att-edit]').forEach(b=>b.addEventListener('click',()=>{
+  const x=data.attendance[Number(b.dataset.attEdit)];if(!x)return;
+  const date=prompt('Data (AAAA-MM-GG):',x.date);if(date===null)return;
+  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)){alert('Formato data non valido. Usa AAAA-MM-GG.');return;}
+  const course=prompt('Attività / materia:',x.course);if(course===null)return;
+  const statuses=['Presente','Assente','Recupero da svolgere','Da verificare'];
+  const status=prompt('Stato: '+statuses.join(' / '),x.status);if(status===null)return;
+  if(!statuses.includes(status)){alert('Stato non riconosciuto.');return;}
+  const note=prompt('Nota:',x.note||'');if(note===null)return;
+  Object.assign(x,{date,course:course.trim(),status,note:note.trim()});
+  persist('Annotazione modificata e salvata.');renderAttendance();
+ }));
+ $('attendanceList').querySelectorAll('[data-att-remove]').forEach(b=>b.addEventListener('click',()=>{if(confirm('Eliminare questa annotazione?')){data.attendance.splice(Number(b.dataset.attRemove),1);persist();renderAttendance();renderCounts();}}));
+ renderCounts();
+}
+function renderCounts(){const present=data.attendance.filter(x=>x.status==='Presente').length;const other=data.attendance.length-present;$('quickCounts').textContent=`${data.attendance.length} annotazioni nel registro personale · ${present} presenze · ${other} altre registrazioni.`;}
+function renderSubjectUpdates(){const box=$('subjectUpdates');box.innerHTML=data.subjectUpdates.length?'<h3 style="margin-top:16px">Aggiornamenti annotati</h3>'+data.subjectUpdates.map((x,i)=>`<div class="item"><strong>${esc(x.name)}</strong> · ${esc(x.group||'Gruppo non indicato')}<p class="muted">${esc(x.note||'Nessuna nota')}</p><p class="muted small">Annotato il ${x.savedAt?new Date(x.savedAt).toLocaleString('it-IT'):'data non disponibile'}</p><button class="danger small" type="button" data-sub-remove="${i}">Elimina aggiornamento</button></div>`).join(''):'';box.querySelectorAll('[data-sub-remove]').forEach(b=>b.addEventListener('click',()=>{data.subjectUpdates.splice(Number(b.dataset.subRemove),1);persist();renderSubjectUpdates();}));}
+$('eventForm').addEventListener('submit',e=>{e.preventDefault();data.events.push({id:'ev-'+Date.now(),date:$('eventDate').value,time:$('eventTime').value.trim(),title:$('eventTitle').value.trim(),place:$('eventPlace').value.trim(),state:$('eventState').value,note:$('eventNote').value.trim()});persist('Attività aggiunta al calendario personale.');renderEvents();e.target.reset();});
+$('attendanceForm').addEventListener('submit',e=>{e.preventDefault();data.attendance.push({date:$('attDate').value,course:$('attCourse').value.trim(),status:$('attStatus').value,note:$('attNote').value.trim()});data.attendance.sort((a,b)=>a.date.localeCompare(b.date));persist('Annotazione di presenza salvata.');renderAttendance();e.target.reset();});
+$('attendanceSearch').addEventListener('input',renderAttendance);$('attendanceFilter').addEventListener('change',renderAttendance);
+$('subjectForm').addEventListener('submit',e=>{e.preventDefault();data.subjectUpdates.unshift({name:$('subjectName').value,group:$('subjectGroup').value.trim(),note:$('subjectNote').value.trim(),savedAt:new Date().toISOString()});persist('Aggiornamento materia salvato nel promemoria.');renderSubjectUpdates();e.target.reset();});
+$('exStatus').value=data.exStatus||initial.exStatus;$('exNote').value=data.exNote||'';$('generalNotes').value=data.notes||'';
+$('saveExemption').addEventListener('click',()=>{data.exStatus=$('exStatus').value;data.exNote=$('exNote').value;persist('Promemoria esonero salvato localmente.');});
+$('saveNotes').addEventListener('click',()=>{data.notes=$('generalNotes').value;persist('Appunti salvati localmente.');});
+$('exportData').addEventListener('click',()=>{data.exStatus=$('exStatus').value;data.exNote=$('exNote').value;data.notes=$('generalNotes').value;const backup={app:'UniSalento Hub',version:2,exportedAt:new Date().toISOString(),data};const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='unisalento-hub-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);persist('Backup JSON esportato.');});
+$('importButton').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+   const parsed=JSON.parse(await file.text());
+   const incoming=parsed&&parsed.data&&typeof parsed.data==='object'?parsed.data:parsed;
+   if(!incoming||typeof incoming!=='object'||!Array.isArray(incoming.attendance)||!Array.isArray(incoming.events)||!Array.isArray(incoming.subjectUpdates))throw new Error('Formato non valido');
+   if(!confirm('Importare il backup? I dati attuali verranno sostituiti. Prima del ripristino verrà conservata una copia di sicurezza locale.'))return;
+   localStorage.setItem(KEY+'_preimport_'+Date.now(),JSON.stringify(data));
+   data={...initial,...incoming,events:incoming.events,attendance:incoming.attendance,subjectUpdates:incoming.subjectUpdates};
+   $('exStatus').value=data.exStatus||initial.exStatus;$('exNote').value=data.exNote||'';$('generalNotes').value=data.notes||'';
+   persist('Backup importato. Copia precedente conservata localmente.');renderEvents();renderAttendance();renderSubjectUpdates();
+  }catch(err){alert('Backup non valido o danneggiato. Nessun dato è stato sostituito.');}
+  finally{e.target.value='';}
+ });
+$('clearData').addEventListener('click',()=>{if(confirm('Vuoi cancellare tutte le annotazioni, le attività aggiunte e gli appunti salvati in questo browser? Questa operazione non può essere annullata.')){if(!confirm('Confermi definitivamente la cancellazione dei dati locali?'))return;data=structuredClone(initial);localStorage.removeItem(KEY);$('exStatus').value=data.exStatus;$('exNote').value='';$('generalNotes').value='';renderEvents();renderAttendance();renderSubjectUpdates();$('saveMessage').textContent='Dati locali ripristinati ai valori iniziali.';}});
+renderEvents();renderAttendance();renderSubjectUpdates();
+</script>
+</body>
+</html>
